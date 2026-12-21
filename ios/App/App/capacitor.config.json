@@ -1,0 +1,37 @@
+{
+	"appId": "app.novaleitstelle.ios",
+	"appName": "Nova",
+	"webDir": "www",
+	"server": {
+		"url": "https://nova-leitstelle-zip.flinger.app",
+		"cleartext": false,
+		"allowNavigation": [
+			"nova-leitstelle-zip.flinger.app"
+		],
+		"errorPath": "index.html"
+	},
+	"ios": {
+		"contentInset": "never",
+		"backgroundColor": "#000000",
+		"allowsLinkPreview": false,
+		"scrollEnabled": true,
+		"preferredContentMode": "mobile"
+	},
+	"plugins": {
+		"StatusBar": {
+			"style": "DARK",
+			"backgroundColor": "#000000",
+			"overlaysWebView": true
+		},
+		"Keyboard": {
+			"style": "DARK",
+			"resize": "body"
+		}
+	},
+	"packageClassList": [
+		"HapticsPlugin",
+		"KeyboardPlugin",
+		"LocalNotificationsPlugin",
+		"StatusBarPlugin"
+	]
+}

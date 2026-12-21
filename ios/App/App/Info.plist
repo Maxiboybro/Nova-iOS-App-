@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>de</string>
+	<key>CFBundleDisplayName</key>
+	<string>Nova</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>shortcuts</string>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Nova liest und erstellt Termine in deinem iPhone-Kalender.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Nova liest und erstellt Termine in deinem iPhone-Kalender.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Nova nutzt die Kamera, wenn du Fotos im Chat aufnimmst.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Nova sucht auf deinen Wunsch Kontakte in deinem Adressbuch.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Nova nutzt dein Mikrofon für Sprachnachrichten und Gespräche.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Nova speichert erzeugte Bilder und Videos in deinen Fotos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Nova greift auf Fotos zu, die du im Chat teilst.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Nova liest und erstellt Einträge in deinen iPhone-Erinnerungen.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Nova liest und erstellt Einträge in deinen iPhone-Erinnerungen.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Nova nutzt Spracherkennung für deine Spracheingaben.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UIDesignRequiresCompatibility</key>
+	<false/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+</dict>
+</plist>

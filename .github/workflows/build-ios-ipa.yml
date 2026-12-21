@@ -1,0 +1,46 @@
+name: Build iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Install CocoaPods if Podfile exists
+        run: |
+          if [ -f ios/App/Podfile ]; then cd ios/App && pod install --repo-update; else echo "Swift Package Manager project - no pods"; fi
+      - name: Build unsigned app
+        run: |
+          xcodebuild -version
+          cd ios/App
+          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
+          xcodebuild $TARGET -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" CODE_SIGNING_ENTITLEMENTS="" build
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R ios/App/build/Build/Products/Release-iphoneos/App.app Payload/App.app
+          zip -r -y Nova.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nova-ipa
+          path: Nova.ipa
+          retention-days: 30
+      - name: GitHub Release
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_REF}" != refs/tags/* ]]; then TAG="latest"; fi
+          gh release delete "$TAG" -y --cleanup-tag || true
+          gh release create "$TAG" Nova.ipa --title "Nova iOS ($TAG)" --notes "Unsigned IPA zum Sideloaden (AltStore / SideStore / Sideloadly)."
